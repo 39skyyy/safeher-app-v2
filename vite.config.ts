@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/safeher-app-v2/',
     plugins: [
       react(),
       tailwindcss(),
