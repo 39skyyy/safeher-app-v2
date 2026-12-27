@@ -1,3 +1,9 @@
+import guideBystanderImg from '../assets/images/guide_bystander_purple_1798388692499.jpg';
+import heroWalkPurpleImg from '../assets/images/hero_walk_purple_1798388693048.jpg';
+import scenarioElevatorDoorImg from '../assets/images/scenario_elevator_door_1798388017717.jpg';
+import scenarioMetroCarImg from '../assets/images/scenario_metro_car_1798388017179.jpg';
+import scenarioNightWalkImg from '../assets/images/scenario_night_walk_1798388016137.jpg';
+import scenarioPublicCafeImg from '../assets/images/scenario_public_cafe_1798388015421.jpg';
 import type {
   AnonymousReport,
   BystanderPrinciple,
@@ -11,11 +17,11 @@ import type {
 } from '../types';
 
 export const DESIGN_IMAGES = {
-  heroWalkPastel: '/src/assets/images/hero_walk_purple_1798388693048.jpg',
+  heroWalkPastel: heroWalkPurpleImg,
   safetyMapBase:
     'https://lh3.googleusercontent.com/aida/ALJJyrCRcgwCemsy7VtM9XiSuaKxTpsbNFOcIJe_Q611d_Bdbo2FiGoDKEnAKP0f7Su1s173yz1zi5-XnMg78blnp-3h38UUB4Mvved92PFOvSQORm3Zy4OeZAfmli1hdZu6qXCaZLesX_4TIKGoXMDuOMpbPM-4-XYW1YHkDXXqHcx5ZmvOf1bsRtTOFuOebFk22mnC5Lw5Gt0O0Xy0Qf06PJHpc4dRDzYTM2eGWuNvUH-jYp2FyJSLrWWb',
-  scenarioNightWalk: '/src/assets/images/scenario_night_walk_1798388016137.jpg',
-  guideBystander: '/src/assets/images/guide_bystander_purple_1798388692499.jpg',
+  scenarioNightWalk: scenarioNightWalkImg,
+  guideBystander: guideBystanderImg,
 };
 
 export const STORAGE_KEYS = {
@@ -269,7 +275,7 @@ export const SCENARIOS: ScenarioItem[] = [
     title: '察覺後方有人保持距離尾隨超過兩個街口，此時該如何應對？',
     description:
       '前方 50 公尺處有一間營業中的 24 小時便利商店，右側則是一條通往住宅區的安靜小巷。',
-    image: '/src/assets/images/scenario_night_walk_1798388016137.jpg',
+    image: scenarioNightWalkImg,
     imageAlt: '紫色系扁平插畫：女性走在有路燈照明的夜間街道',
     accentIcon: 'nights_stay',
     options: [
@@ -316,7 +322,7 @@ export const SCENARIOS: ScenarioItem[] = [
     title: '搭乘捷運或計程車時，鄰座乘客持續刻意靠近且言語讓人不適，該怎麼辦？',
     description:
       '車廂即將抵達下一站，車門旁設有緊急對講機，月台上有站務人員值勤。',
-    image: '/src/assets/images/scenario_metro_car_1798388017179.jpg',
+    image: scenarioMetroCarImg,
     imageAlt: '紫色系扁平插畫：夜間捷運車廂內部',
     accentIcon: 'subway',
     options: [
@@ -363,7 +369,7 @@ export const SCENARIOS: ScenarioItem[] = [
     title: '深夜準備搭電梯回家，一名神情異常的陌生人突然跟著走進電梯，如何應對？',
     description:
       '電梯門正要關上，你站在靠近按鍵面板的位置，一樓大廳有管理室櫃台。',
-    image: '/src/assets/images/scenario_elevator_door_1798388017717.jpg',
+    image: scenarioElevatorDoorImg,
     imageAlt: '紫色系扁平插畫：大樓電梯門口',
     accentIcon: 'elevator',
     options: [
@@ -410,7 +416,7 @@ export const SCENARIOS: ScenarioItem[] = [
     title: '在夜市或咖啡廳看到陌生女子神情緊張、不斷想拉開與男子的距離，你能怎麼幫？',
     description:
       '現場人來人往，店家店員就在不遠處的櫃台，當事人正不停回頭張望尋找出口。',
-    image: '/src/assets/images/scenario_public_cafe_1798388015421.jpg',
+    image: scenarioPublicCafeImg,
     imageAlt: '紫色系扁平插畫：夜市與咖啡廳公共空間',
     accentIcon: 'diversity_3',
     options: [
