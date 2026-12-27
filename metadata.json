@@ -1,0 +1,6 @@
+{
+  "name": "SafeHer 安心同行",
+  "description": "專為女性夜間通行打造的安心同行互動地圖與社群安全回報應用",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

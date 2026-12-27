@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeHer 安心同行 — 匿名回報</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0efddf9e6cf6cc9c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3E496B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#0E1A39',
+        'secondary': '#65597B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBDCFF',
+        'on-secondary-container': '#201634',
+        'tertiary': '#57483A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F5DECD',
+        'on-tertiary-container': '#25190F',
+        'mint-soft': '#EEF0FF',
+        'lavender-soft': '#F7EDFF',
+        'sunny-soft': '#F5DECD',
+        'blush-soft': '#F6E8E8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9F9FF',
+        'on-background': '#181C22',
+        'surface': '#F9F9FF',
+        'surface-dim': '#D8DAE3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F3FD',
+        'surface-container': '#ECEDF7',
+        'surface-container-high': '#E6E8F1',
+        'surface-container-highest': '#E0E2EB',
+        'on-surface': '#181C22',
+        'surface-variant': '#E2E2EB',
+        'on-surface-variant': '#45464E',
+        'outline': '#76767F',
+        'outline-variant': '#C6C6CF',
+        'inverse-surface': '#2D3037',
+        'inverse-on-surface': '#EEF0FA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col relative pb-28">
+
+    <!-- Contextual Header (Task Flow: back button, title, privacy badge) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <a href="../home/SafeHerHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回首頁" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-bright text-on-surface border border-outline-variant/50 shadow-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">匿名回報</h1>
+      </div>
+
+      <!-- COMPONENT: badge-status -->
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">完全匿名</span>
+      </span>
+    </header>
+
+    <!-- Main Form Flow -->
+    <main class="px-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Privacy Reassurance Card -->
+      <section aria-label="隱私保護說明" class="rounded-xl bg-mint-soft border border-outline-variant/40 p-gutter-md flex items-start gap-gutter-md">
+        <span class="w-9 h-9 rounded-full bg-surface-bright text-primary inline-flex items-center justify-center shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">不記錄個人身分與裝置資訊</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            回報內容將先經審核機制確認資訊品質，再共享至周邊安全地圖，協助更多夥伴提前留意。
+          </p>
+        </div>
+      </section>
+
+      <!-- Step 1: Location Picker -->
+      <section aria-label="回報地點" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. 確認地點位置</h2>
+          <button type="button" onclick="requestReportGeolocation()" aria-label="取得同意並進行即時定位" class="inline-flex items-center gap-gutter-xs text-primary font-label text-label-sm hover:underline">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-sm">允許即時定位</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-bright border border-outline-variant/40 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div id="report-map-viewport" onclick="placeReportPin(event)" class="relative w-full rounded-lg overflow-hidden border border-outline-variant/40 bg-surface-container-low transition-[height] duration-300 h-36 select-none cursor-crosshair">
+            <div id="report-map-canvas" class="absolute inset-0 w-full h-full origin-center transition-transform duration-150">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRcgwCemsy7VtM9XiSuaKxTpsbNFOcIJe_Q611d_Bdbo2FiGoDKEnAKP0f7Su1s173yz1zi5-XnMg78blnp-3h38UUB4Mvved92PFOvSQORm3Zy4OeZAfmli1hdZu6qXCaZLesX_4TIKGoXMDuOMpbPM-4-XYW1YHkDXXqHcx5ZmvOf1bsRtTOFuOebFk22mnC5Lw5Gt0O0Xy0Qf06PJHpc4dRDzYTM2eGWuNvUH-jYp2FyJSLrWWb" alt="匿名回報繪製地圖" class="w-full h-full object-cover pointer-events-none" data-stitch-original-src="e4957a7c3d8e3284===../../images/safety_map_base.jpg">
+              <span id="report-drop-pin" class="hidden absolute -translate-x-1/2 -translate-y-full text-error drop-shadow-md pointer-events-none">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              </span>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div class="absolute right-3 top-3 z-20 flex flex-col gap-1" onclick="event.stopPropagation()">
+              <button type="button" onclick="zoomReportMap(0.2)" aria-label="放大地圖" class="w-7 h-7 rounded-full bg-surface-bright/95 text-on-surface border border-outline-variant/50 shadow-sm flex items-center justify-center hover:bg-mint-soft active:scale-95">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+              </button>
+              <button type="button" onclick="zoomReportMap(-0.2)" aria-label="縮小地圖" class="w-7 h-7 rounded-full bg-surface-bright/95 text-on-surface border border-outline-variant/50 shadow-sm flex items-center justify-center hover:bg-mint-soft active:scale-95">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm px-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">目前標記位置</span>
+                <span id="report-location-text" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">尚未指定地點</span>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;report-location-input&#39;).focus()" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-surface-container text-on-surface px-gutter-md py-gutter-xs transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">微調位置</span>
+              </button>
+            </div>
+            <input id="report-location-input" type="text" aria-label="輸入回報地點或路段" placeholder="點選地圖標記、輸入路段或點右上方即時定位" oninput="syncReportLocation(this.value)" class="w-full rounded-lg bg-surface-container-low border border-outline-variant/50 px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+        </article>
+      </section>
+
+      <!-- Step 2: Report Category -->
+      <section aria-label="選擇回報類型" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2. 選擇疑慮類型</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">可單選最符合項目</span>
+        </div>
+
+        <div id="category-grid" class="grid grid-cols-2 gap-gutter-md items-stretch" role="radiogroup" aria-label="疑慮類型">
+          <button type="button" role="radio" aria-checked="true" onclick="selectCategory(this)" class="category-option h-full rounded-lg bg-primary-container border-2 border-primary p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition duration-state-change ease-state-change active:scale-95">
+            <span class="w-10 h-10 rounded-md bg-surface-bright text-primary inline-flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lightbulb</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">照明不足</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">路燈熄滅或視線昏暗</span>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" onclick="selectCategory(this)" class="category-option h-full rounded-lg bg-surface-bright border border-outline-variant/50 p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span class="w-10 h-10 rounded-md bg-blush-soft text-error inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">visibility</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">可疑逗留</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">跟蹤或異常徘徊行為</span>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" onclick="selectCategory(this)" class="category-option h-full rounded-lg bg-surface-bright border border-outline-variant/50 p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span class="w-10 h-10 rounded-md bg-lavender-soft text-secondary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">videocam_off</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">設備異常</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">監視器或求救鈴損壞</span>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" onclick="selectCategory(this)" class="category-option h-full rounded-lg bg-surface-bright border border-outline-variant/50 p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span class="w-10 h-10 rounded-md bg-sunny-soft text-on-tertiary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">環境死角</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">施工遮蔽或人煙稀少</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Time & Description -->
+      <section aria-label="發生時段與補充說明" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface px-gutter-xs">3. 發生時段與補充說明</h2>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="發生時段">
+          <button type="button" role="radio" aria-checked="true" onclick="selectTime(this)" class="time-chip rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change active:scale-95">
+            <span data-design-text-token="label-sm">剛剛發生</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" onclick="selectTime(this)" class="time-chip rounded-full bg-surface-bright border border-outline-variant/60 text-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span data-design-text-token="label-sm">1小時內</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" onclick="selectTime(this)" class="time-chip rounded-full bg-surface-bright border border-outline-variant/60 text-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span data-design-text-token="label-sm">夜間常見狀況</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-surface-bright border border-outline-variant/50 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <label for="report-notes" class="sr-only">現場狀況補充說明</label>
+          <textarea id="report-notes" rows="3" placeholder="簡短描述現場狀況（選填，請勿填寫個人姓名或聯絡方式）" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0 resize-none"></textarea>
+
+          <div class="border-t border-outline-variant/40 pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-container-low text-on-surface px-gutter-md py-gutter-xs transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_a_photo</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">附上環境照片</span>
+            </button>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">自動清除定位資訊</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Confirmation Feedback (Hidden by default) -->
+      <div id="submit-success" role="status" class="hidden rounded-xl bg-sunny-soft border border-outline-variant/40 p-gutter-md flex items-center gap-gutter-md">
+        <span class="w-9 h-9 rounded-full bg-surface-bright text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-tertiary-container">已收到您的匿名回報</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-tertiary-container">審核機制確認後，將盡快更新至周邊安全地圖。</span>
+        </div>
+      </div>
+
+      <!-- Submit CTA -->
+      <footer class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="submitReport()" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-md shadow-md transition duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">匿名提交回報</span>
+        </button>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">
+          若遇緊急危險，請立即撥打 110 或前往鄰近安心庇護點
+        </p>
+      </footer>
+
+    </main>
+
+    <!-- Floating Pill Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-md">
+      <div class="rounded-full bg-surface-bright border border-outline-variant/50 shadow-lg px-gutter-md py-gutter-sm flex items-center justify-around">
+        <a href="../home/SafeHerHome.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+        </a>
+
+        <a href="../safety-map/SafetyMap.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">地圖</span>
+        </a>
+
+        <!-- Center Emergency Call CTA -->
+        <button type="button" onclick="openEmergencyModal()" aria-label="緊急聯絡電話" aria-haspopup="dialog" aria-controls="emergency-call-modal" class="w-12 h-12 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center transition duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+        </button>
+
+        <a href="../anonymous-report/AnonymousReport.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-primary px-gutter-sm py-gutter-xs">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">回報</span>
+        </a>
+
+        <a href="../profile/Profile.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Emergency Contact Quick-Select Modal -->
+  <div id="emergency-call-modal" role="dialog" aria-modal="true" aria-labelledby="emergency-modal-title" onclick="if (event.target === this) closeEmergencyModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 px-page-margin">
+    <div class="w-full max-w-sm rounded-xl bg-surface-bright border border-outline-variant/40 shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-blush-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+          </span>
+          <h2 id="emergency-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">緊急聯絡電話</h2>
+        </div>
+        <button type="button" onclick="closeEmergencyModal()" aria-label="關閉緊急聯絡選單" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant inline-flex items-center justify-center hover:bg-surface-container transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="tel:110" class="rounded-lg bg-surface-container-low hover:bg-blush-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-blush-soft text-error inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_police</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">110 報案專線</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">警察局即時救援</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-blush-soft text-error">立即撥打</span>
+        </a>
+
+        <a href="tel:113" class="rounded-lg bg-surface-container-low hover:bg-sunny-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-sunny-soft text-on-tertiary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">113 保護專線</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">24小時婦幼保護諮詢</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-sunny-soft text-on-tertiary-container">免費專線</span>
+        </a>
+
+        <a href="tel:0912345678" class="rounded-lg bg-surface-container-low hover:bg-mint-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">family_restroom</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">媽媽（信任聯絡人）</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0912-345-678</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-primary">快速撥號</span>
+        </a>
+
+        <a href="tel:0923456789" class="rounded-lg bg-surface-container-low hover:bg-lavender-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-lavender-soft text-secondary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">小晴（信任聯絡人）</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0923-456-789</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-lavender-soft text-secondary">快速撥號</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40">
+        <input id="custom-emergency-tel" type="tel" placeholder="輸入自訂緊急電話..." class="flex-1 rounded-full bg-surface-container-low border border-outline-variant/50 px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+        <a href="tel:110" onclick="return callCustomEmergency(this)" aria-label="撥打自訂電話" class="w-10 h-10 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0 shadow-sm hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Permission Consent Modal -->
+  <div id="location-consent-modal" role="dialog" aria-modal="true" aria-labelledby="location-consent-title" onclick="if (event.target === this) declineLocationConsent()" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 px-page-margin">
+    <div class="w-full max-w-sm rounded-xl bg-surface-bright border border-outline-variant/40 shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-mint-soft text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">my_location</span>
+        </span>
+        <div class="flex flex-col">
+          <h2 id="location-consent-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">開啟即時定位權限</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">使用前須先取得您的同意</span>
+        </div>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        SafeHer 僅在您主動授權後帶入回報地點座標，提交時仍會自動清除個人裝置與身分資訊。
+      </p>
+      <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="declineLocationConsent()" class="flex-1 rounded-full bg-surface-container text-on-surface px-gutter-md py-gutter-sm font-label text-label-lg transition duration-state-change ease-state-change hover:bg-surface-container-high active:scale-95">
+          暫不允許
+        </button>
+        <button type="button" onclick="confirmLocationConsent()" class="flex-1 rounded-full bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-lg shadow-sm transition duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+          同意並定位
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var reportMapScale = 1;
+
+    function updateReportDrawnMap() {
+      var canvas = document.getElementById('report-map-canvas');
+      if (canvas) {
+        canvas.style.transform = 'scale(' + reportMapScale + ')';
+      }
+    }
+
+    function zoomReportMap(delta) {
+      reportMapScale = Math.min(2.2, Math.max(1, +(reportMapScale + delta).toFixed(2)));
+      updateReportDrawnMap();
+    }
+
+    function placeReportPin(e) {
+      var vp = document.getElementById('report-map-viewport');
+      var pin = document.getElementById('report-drop-pin');
+      var textEl = document.getElementById('report-location-text');
+      if (!vp || !pin) return;
+      var rect = vp.getBoundingClientRect();
+      var pctX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+      var pctY = Math.max(18, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+      pin.style.left = pctX.toFixed(1) + '%';
+      pin.style.top = pctY.toFixed(1) + '%';
+      pin.classList.remove('hidden');
+      if (textEl) textEl.textContent = '已於繪製地圖標記位置';
+    }
+
+    function syncReportLocation(val) {
+      var q = (val || '').trim();
+      var textEl = document.getElementById('report-location-text');
+      var pin = document.getElementById('report-drop-pin');
+
+      if (!q) {
+        reportMapScale = 1;
+        if (textEl) textEl.textContent = '尚未指定地點';
+        if (pin) pin.classList.add('hidden');
+        updateReportDrawnMap();
+        return;
+      }
+
+      reportMapScale = 1.25;
+      if (textEl) textEl.textContent = q;
+      if (pin) {
+        pin.style.left = '50%';
+        pin.style.top = '54%';
+        pin.classList.remove('hidden');
+      }
+      updateReportDrawnMap();
+    }
+
+    function openLocationConsentModal() {
+      var modal = document.getElementById('location-consent-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeLocationConsentModal() {
+      var modal = document.getElementById('location-consent-modal');
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    function confirmLocationConsent() {
+      try { localStorage.setItem('safeher_location_consent', 'granted'); } catch (e) {}
+      closeLocationConsentModal();
+      executeReportGeolocation();
+    }
+
+    function declineLocationConsent() {
+      try { localStorage.setItem('safeher_location_consent', 'denied'); } catch (e) {}
+      closeLocationConsentModal();
+      var textEl = document.getElementById('report-location-text');
+      if (textEl) textEl.textContent = '未開啟定位，請手動輸入地點';
+    }
+
+    function requestReportGeolocation() {
+      var textEl = document.getElementById('report-location-text');
+      if (!navigator.geolocation) {
+        if (textEl) textEl.textContent = '裝置不支援即時定位，請手動輸入';
+        return;
+      }
+      var consent = null;
+      try { consent = localStorage.getItem('safeher_location_consent'); } catch (e) {}
+      if (consent === 'granted') {
+        executeReportGeolocation();
+      } else {
+        openLocationConsentModal();
+      }
+    }
+
+    function executeReportGeolocation() {
+      var textEl = document.getElementById('report-location-text');
+      var inputEl = document.getElementById('report-location-input');
+      var pin = document.getElementById('report-drop-pin');
+
+      if (textEl) textEl.textContent = '正在取得即時定位…';
+
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          var lat = pos.coords.latitude.toFixed(5);
+          var lng = pos.coords.longitude.toFixed(5);
+          var coordText = lat + ',' + lng;
+          reportMapScale = 1.4;
+          if (textEl) textEl.textContent = '目前定位 (' + lat + ', ' + lng + ')';
+          if (inputEl) inputEl.value = coordText;
+          if (pin) {
+            pin.style.left = '50%';
+            pin.style.top = '54%';
+            pin.classList.remove('hidden');
+          }
+          updateReportDrawnMap();
+        },
+        function() {
+          if (textEl) textEl.textContent = '無法取得定位，請手動輸入地點';
+        }
+      );
+    }
+
+    function selectCategory(btn) {
+      var options = document.querySelectorAll('.category-option');
+      options.forEach(function(el) {
+        el.setAttribute('aria-checked', 'false');
+        el.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+        el.classList.add('bg-surface-bright', 'border', 'border-outline-variant/50');
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-surface-bright', 'border', 'border-outline-variant/50');
+      btn.classList.add('bg-primary-container', 'border-2', 'border-primary');
+    }
+
+    function selectTime(btn) {
+      var chips = document.querySelectorAll('.time-chip');
+      chips.forEach(function(el) {
+        el.setAttribute('aria-checked', 'false');
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('bg-surface-bright', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-surface-bright', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function submitReport() {
+      var banner = document.getElementById('submit-success');
+      if (banner) {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function openEmergencyModal() {
+      var modal = document.getElementById('emergency-call-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeEmergencyModal() {
+      var modal = document.getElementById('emergency-call-modal');
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    function callCustomEmergency(link) {
+      var input = document.getElementById('custom-emergency-tel');
+      var num = input ? input.value.replace(/[^0-9+*#]/g, '') : '';
+      if (!num) {
+        if (input) input.focus();
+        return false;
+      }
+      link.setAttribute('href', 'tel:' + num);
+      return true;
+    }
+
+    function zoomReportMap(delta) {
+      reportMapZoom = Math.min(19, Math.max(8, reportMapZoom + delta));
+      updateReportEmbedMap();
+    }
+
+    function toggleReportMapExpand(btn) {
+      var vp = document.getElementById('report-map-viewport');
+      if (!vp) return;
+      var expanded = vp.classList.contains('h-72');
+      vp.classList.toggle('h-36', expanded);
+      vp.classList.toggle('h-72', !expanded);
+      var icon = btn ? btn.querySelector('span') : null;
+      if (icon) icon.textContent = expanded ? 'open_in_full' : 'close_fullscreen';
+    }
+  </script>
+
+
+</body></html>

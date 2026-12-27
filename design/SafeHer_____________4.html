@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeHer 安心同行 — 情境模擬</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0efddf9e6cf6cc9c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3E496B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#0E1A39',
+        'secondary': '#65597B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBDCFF',
+        'on-secondary-container': '#201634',
+        'tertiary': '#57483A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F5DECD',
+        'on-tertiary-container': '#25190F',
+        'mint-soft': '#EEF0FF',
+        'lavender-soft': '#F7EDFF',
+        'sunny-soft': '#F5DECD',
+        'blush-soft': '#F6E8E8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9F9FF',
+        'on-background': '#181C22',
+        'surface': '#F9F9FF',
+        'surface-dim': '#D8DAE3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F3FD',
+        'surface-container': '#ECEDF7',
+        'surface-container-high': '#E6E8F1',
+        'surface-container-highest': '#E0E2EB',
+        'on-surface': '#181C22',
+        'surface-variant': '#E2E2EB',
+        'on-surface-variant': '#45464E',
+        'outline': '#76767F',
+        'outline-variant': '#C6C6CF',
+        'inverse-surface': '#2D3037',
+        'inverse-on-surface': '#EEF0FA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col relative pb-28">
+
+    <!-- Contextual Header (Task Flow: back button, title, unit progress badge) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <a href="../home/SafeHerHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回首頁" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-bright text-on-surface border border-outline-variant/50 shadow-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">情境模擬</h1>
+      </div>
+
+      <!-- COMPONENT: badge-status -->
+      <span id="sim-unit-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container tabular-nums">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">00 / 04</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Learning Progress Summary (Reset to 0, waiting for user action) -->
+      <section aria-label="自我保護練習進度">
+        <article class="rounded-xl bg-surface-bright border border-outline-variant/40 p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">自我保護與共同守護</span>
+            <span id="sim-progress-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">0 / 8 單元 · 0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div id="sim-progress-bar" class="h-full rounded-full bg-primary transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Scenario Topic Pills -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="tablist" aria-label="模擬主題">
+        <button type="button" role="tab" aria-selected="true" onclick="selectTopic(this)" class="topic-chip shrink-0 rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change active:scale-95">
+          <span data-design-text-token="label-sm">夜間返家</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="selectTopic(this)" class="topic-chip shrink-0 rounded-full bg-surface-bright border border-outline-variant/60 text-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+          <span data-design-text-token="label-sm">搭車遇騷擾</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="selectTopic(this)" class="topic-chip shrink-0 rounded-full bg-surface-bright border border-outline-variant/60 text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+          <span data-design-text-token="label-sm">電梯獨處</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="selectTopic(this)" class="topic-chip shrink-0 rounded-full bg-surface-bright border border-outline-variant/60 text-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+          <span data-design-text-token="label-sm">更多…</span>
+        </button>
+      </div>
+
+      <!-- Scenario Story Card -->
+      <section aria-label="情境描述">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-bright border border-outline-variant/40 overflow-hidden shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbDrw4veVLPPPmvBwLfANTjNc1o4IGy-jiR14_dB-r8kptCG0eISzY6z43ya265Bkby9CYA_xFcelQj02CRQoJ--S46-CrLveFDN8VtDqag0miorPgEN5aEk4KssP7h8ucDfHY-gBqg_GpQpaSpBjBAekBVwsFxfMAzAlFBq4Ru-JaeqJQga3pYEf4NQYME-gdhuD8xRujxMBWCpgsUy0fTtx0lIXs4dnOjhf2yOxje1OKucaVbUPKGvdfdw" alt="夜間街道步行前往明亮便利商店的插畫" class="w-full h-44 object-cover" data-stitch-original-src="94a9a4c6908df114===../../images/scenario_night_walk.jpg">
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-mint-soft text-primary">情境一・夜間步行</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">22:30</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">
+              察覺後方有人保持距離尾隨超過兩個街口，此時該如何應對？
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              前方 50 公尺處有一間營業中的 24 小時便利商店，右側則是一條通往住宅區的安靜小巷。
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Interactive Choices -->
+      <section aria-label="應變選擇" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface px-gutter-xs">選擇你的應對方式</h2>
+
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="應對選項">
+          <button type="button" role="radio" aria-checked="false" onclick="selectOption(this, &#39;推薦做法：移動至明亮開放空間&#39;, &#39;優先走進有店員與監視器的 24H 便利商店暫留觀察，並開啟 SafeHer 分享即時位置給親友，避免獨自進入暗巷。&#39;)" class="sim-option w-full text-left rounded-xl bg-surface-bright border border-outline-variant/50 p-gutter-md flex items-center gap-gutter-md transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span class="w-10 h-10 rounded-full bg-mint-soft text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              走進前方 24H 便利商店暫留觀察，並聯繫親友
+            </span>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" onclick="selectOption(this, &#39;留意風險：避免進入視線死角&#39;, &#39;跑進安靜暗巷可能因照明不足與缺乏旁人協助而增加風險，建議改往主幹道或明亮店家移動。&#39;)" class="sim-option w-full text-left rounded-xl bg-surface-bright border border-outline-variant/50 p-gutter-md flex items-center gap-gutter-md transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span class="w-10 h-10 rounded-full bg-lavender-soft text-secondary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_run</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              加快腳步跑進右側小巷，試圖抄捷徑擺脫對方
+            </span>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" onclick="selectOption(this, &#39;留意風險：避免正面衝突&#39;, &#39;在人煙稀少的路段直接停下回頭質問，可能激怒對方或拉近距離；保持安全距離並尋求公共場所協助更為穩妥。&#39;)" class="sim-option w-full text-left rounded-xl bg-surface-bright border border-outline-variant/50 p-gutter-md flex items-center gap-gutter-md transition duration-state-change ease-state-change hover:bg-mint-soft active:scale-95">
+            <span class="w-10 h-10 rounded-full bg-blush-soft text-error inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">record_voice_over</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              停在原地轉身大聲質問對方為何跟著自己
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Professional Advice Feedback Card -->
+      <section aria-label="專業建議">
+        <article class="rounded-xl bg-sunny-soft border border-outline-variant/40 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-tertiary-container" aria-hidden="true">tips_and_updates</span>
+            <span id="advice-title" data-design-text-token="title-md" class="font-title text-title-md text-on-tertiary-container">等待您的選擇</span>
+          </div>
+          <p id="advice-body" data-design-text-token="body-md" class="font-body text-body-md text-on-tertiary-container text-pretty">
+            請從上方選擇一個應對方式，系統將顯示對應的安全建議與解析。
+          </p>
+        </article>
+      </section>
+
+      <!-- Primary CTA -->
+      <footer>
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-md shadow-md transition duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">下一個情境練習</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+
+    </main>
+
+    <!-- Floating Pill Bottom Navigation -->
+    <nav aria-label="主要導覽" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-md">
+      <div class="rounded-full bg-surface-bright border border-outline-variant/50 shadow-lg px-gutter-md py-gutter-sm flex items-center justify-around">
+        <a href="../home/SafeHerHome.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+        </a>
+
+        <a href="../safety-map/SafetyMap.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">地圖</span>
+        </a>
+
+        <!-- Center Emergency Call CTA -->
+        <button type="button" onclick="openEmergencyModal()" aria-label="緊急聯絡電話" aria-haspopup="dialog" aria-controls="emergency-call-modal" class="w-12 h-12 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center transition duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+        </button>
+
+        <a href="../anonymous-report/AnonymousReport.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">回報</span>
+        </a>
+
+        <a href="../profile/Profile.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-primary px-gutter-sm py-gutter-xs transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Emergency Contact Quick-Select Modal -->
+  <div id="emergency-call-modal" role="dialog" aria-modal="true" aria-labelledby="emergency-modal-title" onclick="if (event.target === this) closeEmergencyModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 px-page-margin">
+    <div class="w-full max-w-sm rounded-xl bg-surface-bright border border-outline-variant/40 shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-blush-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+          </span>
+          <h2 id="emergency-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">緊急聯絡電話</h2>
+        </div>
+        <button type="button" onclick="closeEmergencyModal()" aria-label="關閉緊急聯絡選單" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant inline-flex items-center justify-center hover:bg-surface-container transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="tel:110" class="rounded-lg bg-surface-container-low hover:bg-blush-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-blush-soft text-error inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_police</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">110 報案專線</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">警察局即時救援</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-blush-soft text-error">立即撥打</span>
+        </a>
+
+        <a href="tel:113" class="rounded-lg bg-surface-container-low hover:bg-sunny-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-sunny-soft text-on-tertiary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">113 保護專線</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">24小時婦幼保護諮詢</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-sunny-soft text-on-tertiary-container">免費專線</span>
+        </a>
+
+        <a href="tel:0912345678" class="rounded-lg bg-surface-container-low hover:bg-mint-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">family_restroom</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">媽媽（信任聯絡人）</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0912-345-678</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-primary">快速撥號</span>
+        </a>
+
+        <a href="tel:0923456789" class="rounded-lg bg-surface-container-low hover:bg-lavender-soft border border-outline-variant/40 p-gutter-md flex items-center justify-between gap-gutter-sm transition duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-full bg-lavender-soft text-secondary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">小晴（信任聯絡人）</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0923-456-789</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-lavender-soft text-secondary">快速撥號</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40">
+        <input id="custom-emergency-tel" type="tel" placeholder="輸入自訂緊急電話..." class="flex-1 rounded-full bg-surface-container-low border border-outline-variant/50 px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+        <a href="tel:110" onclick="return callCustomEmergency(this)" aria-label="撥打自訂電話" class="w-10 h-10 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0 shadow-sm hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectTopic(btn) {
+      var chips = document.querySelectorAll('.topic-chip');
+      chips.forEach(function(el) {
+        el.setAttribute('aria-selected', 'false');
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('bg-surface-bright', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.remove('bg-surface-bright', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function selectOption(btn, title, body) {
+      var options = document.querySelectorAll('.sim-option');
+      options.forEach(function(el) {
+        el.setAttribute('aria-checked', 'false');
+        el.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+        el.classList.add('bg-surface-bright', 'border', 'border-outline-variant/50');
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-surface-bright', 'border', 'border-outline-variant/50');
+      btn.classList.add('bg-primary-container', 'border-2', 'border-primary');
+
+      var t = document.getElementById('advice-title');
+      var b = document.getElementById('advice-body');
+      if (t && b) {
+        t.textContent = title;
+        b.textContent = body;
+      }
+
+      var badge = document.getElementById('sim-unit-badge');
+      if (badge) {
+        var badgeSpan = badge.querySelector('span');
+        if (badgeSpan) badgeSpan.textContent = '01 / 04';
+      }
+      var progressText = document.getElementById('sim-progress-text');
+      if (progressText) progressText.textContent = '1 / 8 單元 · 13%';
+      var progressBar = document.getElementById('sim-progress-bar');
+      if (progressBar) progressBar.style.width = '13%';
+    }
+
+    function openEmergencyModal() {
+      var modal = document.getElementById('emergency-call-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeEmergencyModal() {
+      var modal = document.getElementById('emergency-call-modal');
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    function callCustomEmergency(link) {
+      var input = document.getElementById('custom-emergency-tel');
+      var num = input ? input.value.replace(/[^0-9+*#]/g, '') : '';
+      if (!num) {
+        if (input) input.focus();
+        return false;
+      }
+      link.setAttribute('href', 'tel:' + num);
+      return true;
+    }
+  </script>
+
+
+</body></html>
